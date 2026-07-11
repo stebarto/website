@@ -42,6 +42,34 @@ body::before {
     will-change: transform;
 }
 
+/* ============================================================
+   COSTELLAZIONE — canvas fisso dietro il contenuto. Parte
+   invisibile e sfuma dentro solo quando js/constellation.js
+   conferma il primo frame disegnato (html.bgfx-on + .is-ready).
+   Sotto resta sempre il fallback CSS (body::before + .orb).
+   ============================================================ */
+
+#bg-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.2s ease-out;
+}
+
+html.bgfx-on #bg-canvas.is-ready { opacity: 1; }
+
+/* mentre l'effetto gira, il fallback CSS si spegne (cross-fade) */
+html.bgfx-on body::before { animation-play-state: paused; }
+html.bgfx-on .orb { opacity: 0; visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+    #bg-canvas { display: none; }
+}
+
 @keyframes bg-breathe {
     0%   { transform: scale(1)    translate(0%,   0%);   }
     25%  { transform: scale(1.06) translate(2%,  -2%);   }
@@ -63,6 +91,7 @@ body::before {
     z-index: 0;
     will-change: transform;
     animation: orb-float linear infinite;
+    transition: opacity 1.2s ease-out, visibility 1.2s;
 }
 
 /* Orb 1 — grande, top-left */

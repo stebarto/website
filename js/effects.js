@@ -86,15 +86,18 @@
                 d.style.setProperty("--dy", (sy * speed * -1) + "px");
             });
 
-            orbs.forEach(function (o, i) {
-                // orb si muovono più lentamente: 0.04 – 0.09
-                // direzioni alternate per più movimento
-                var speed  = 0.04 + (i % 4) * 0.016;
-                var dirX   = (i % 2 === 0) ? 1 : -1;
-                var offsetX = sy * speed * 0.4 * dirX;
-                var offsetY = sy * speed * -1;
-                o.style.transform = "translate(" + offsetX + "px, " + offsetY + "px)";
-            });
+            // gli orb sono nascosti quando gira lo sfondo canvas
+            if (!document.documentElement.classList.contains("bgfx-on")) {
+                orbs.forEach(function (o, i) {
+                    // orb si muovono più lentamente: 0.04 – 0.09
+                    // direzioni alternate per più movimento
+                    var speed  = 0.04 + (i % 4) * 0.016;
+                    var dirX   = (i % 2 === 0) ? 1 : -1;
+                    var offsetX = sy * speed * 0.4 * dirX;
+                    var offsetY = sy * speed * -1;
+                    o.style.transform = "translate(" + offsetX + "px, " + offsetY + "px)";
+                });
+            }
 
             ticking = false;
         }

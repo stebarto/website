@@ -15,9 +15,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/site.css?v=7" />
+    <link rel="stylesheet" href="css/site.css?v=9" />
 </head>
 <body>
+
+    <!-- Costellazione — sfondo animato; se non parte restano gli orb CSS -->
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
     <!-- Orb sfocati fissi — sfondo continuo, nessun clip -->
     <span class="orb orb-1" aria-hidden="true"></span>
@@ -73,7 +76,8 @@
 
     </main>
 
+    <script src="js/constellation.js?v=3"></script>
     <script src="js/nav.js?v=1"></script>
-    <script src="js/effects.js?v=6"></script>
+    <script src="js/effects.js?v=7"></script>
 </body>
 </html>
