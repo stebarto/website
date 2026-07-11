@@ -37,7 +37,12 @@
     var RANGE  = 2.2;   // estensione ciclica della profondità
     var TRAVEL = 1.6;   // avanzamento camera su scroll 0..1
     var FOCAL  = 0.68;
+    /* estensione del mondo: ricalcolata in resize() in base
+       all'aspect ratio, così il campo riempie anche i formati
+       verticali (mobile) sopra e sotto il contenuto */
     var XSPREAD = 2.2, YSPREAD = 1.5;
+    var COVER_DEPTH = 1.1; /* i nodi fino a questa profondità
+                              raggiungono i bordi dello schermo */
 
     /* ---------------- sprite pre-renderizzati ----------------
        Il glow via shadowBlur è lento: disegniamo una volta un
@@ -113,13 +118,26 @@
         canvas.height = Math.round(h * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         linkDist = Math.max(110, Math.min(195, Math.min(W, H) * 0.23));
+
+        /* mondo proporzionale all'aspect ratio dello schermo */
+        var mind = Math.min(W, H);
+        var newXS = Math.max(1.4, (W / mind) * COVER_DEPTH / FOCAL);
+        var newYS = Math.max(1.4, (H / mind) * COVER_DEPTH / FOCAL);
+        for (i = 0; i < nodes.length; i++) {
+            nodes[i].x3 *= newXS / XSPREAD;
+            nodes[i].y3 *= newYS / YSPREAD;
+        }
+        XSPREAD = newXS;
+        YSPREAD = newYS;
         if (!mouseSeen) { mouseTX = mouseX = W * 0.5; mouseTY = mouseY = H * 0.42; }
     }
 
     function build() {
-        var area = W * H;
-        var nNodes = Math.round(area / (isMobile ? 10000 : 7500));
-        nNodes = Math.max(isMobile ? 70 : 110, Math.min(isMobile ? 130 : 260, nNodes));
+        /* densità per unità² di mondo, così lo schermo resta
+           pieno allo stesso modo su ogni aspect ratio */
+        var density = isMobile ? 9 : 15.5;
+        var nNodes = Math.round(4 * XSPREAD * YSPREAD * density);
+        nNodes = Math.max(isMobile ? 80 : 110, Math.min(isMobile ? 200 : 300, nNodes));
         var nStars = Math.round(nNodes * 1.8);
         var i;
 

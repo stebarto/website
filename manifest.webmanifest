@@ -1,15 +1,21 @@
 {
     "name": "Stebarto",
     "short_name": "Stebarto",
-    "description": "Portfolio in lavorazione — nel frattempo, una partita a Tetris.",
+    "description": "Il sito di Stebarto.",
     "start_url": "/",
     "display": "browser",
-    "background_color": "#0a0a0f",
-    "theme_color": "#0a0a0f",
+    "background_color": "#060a14",
+    "theme_color": "#060a14",
     "icons": [
         {
-            "src": "assets/img/logo.png",
-            "sizes": "374x225",
+            "src": "assets/img/favicon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "assets/img/icon-512.png",
+            "sizes": "512x512",
             "type": "image/png",
             "purpose": "any"
         }
