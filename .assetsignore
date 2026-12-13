@@ -1,0 +1,10 @@
+.git
+.gitignore
+.assetsignore
+.vscode
+.claude
+.wrangler
+node_modules
+docs
+CNAME
+wrangler.jsonc
